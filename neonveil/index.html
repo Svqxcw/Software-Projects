@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,23 +16,23 @@
       <p>Cyber Threat Intelligence Feed</p>
     </div>
   </div>
-  <div class="meta"><span id="count">0</span> wpisów · <span id="clock"></span></div>
+  <div class="meta"><span id="count">0</span> entries · <span id="clock"></span></div>
 </header>
 
 <section class="controls">
-  <input id="q" type="search" placeholder="Szukaj: tytuł, CVE, opis, źródło…" autocomplete="off">
-  <select id="cat" aria-label="Kategoria">
-    <option value="">Kategoria: wszystkie</option>
+  <input id="q" type="search" placeholder="Search: title, CVE, summary, source…" autocomplete="off">
+  <select id="cat" aria-label="Category">
+    <option value="">Category: all</option>
     <option>Data Breach</option><option>Phishing</option><option>Vulnerability</option><option>Ransomware</option><option>Incident</option>
   </select>
-  <select id="sev" aria-label="Krytyczność">
-    <option value="">Krytyczność: wszystkie</option>
+  <select id="sev" aria-label="Severity">
+    <option value="">Severity: all</option>
     <option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
   </select>
 </section>
 
 <main id="grid" class="grid"></main>
-<p id="empty" class="empty" hidden>Brak wyników dla wybranych filtrów.</p>
+<p id="empty" class="empty" hidden>No results for the selected filters.</p>
 <div id="toast" class="toast" role="status"></div>
 <script src="app.js"></script>
 </body>
