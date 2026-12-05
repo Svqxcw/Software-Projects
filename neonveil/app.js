@@ -34,7 +34,7 @@ const iocText = i => (["domain", "ip", "url"].includes(i.type) ? defang(i.value)
 
 // Tylko https; reszta -> zwykły tekst (bez klikalnego linku)
 const safeUrl = u => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch { return null; } };
-const srcName = s => (typeof s === "string" ? s : s.name || "źródło");
+const srcName = s => (typeof s === "string" ? s : s.name || "source");
 
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -99,14 +99,14 @@ async function copy(text) {
     document.execCommand("copy");
     ta.remove();
   }
-  toast("Skopiowano zneutralizowane IoC");
+  toast("Defanged IoC copied");
 }
 
 function fmtDate(iso) {
   const d = new Date(iso);
   if (isNaN(d)) return "n/a";
   const opts = String(iso).length <= 10 ? {dateStyle: "medium"} : {dateStyle: "medium", timeStyle: "short"};
-  return d.toLocaleString("pl-PL", {...opts, timeZone: "Europe/Warsaw"});
+  return d.toLocaleString("en-GB", {...opts, timeZone: "Europe/Warsaw"});
 }
 
 function card(n) {
@@ -141,10 +141,10 @@ function card(n) {
     n.iocs.forEach(i => {
       const txt = iocText(i);
       const r = el("div", "ioc");
-      r.append(el("small", "", i.type), el("code", "", txt), btn("kopiuj", () => copy(txt)));
+      r.append(el("small", "", i.type), el("code", "", txt), btn("copy", () => copy(txt)));
       box.append(r);
     });
-    if (n.iocs.length > 1) box.append(btn("kopiuj wszystkie", () => copy(n.iocs.map(iocText).join("\n"))));
+    if (n.iocs.length > 1) box.append(btn("copy all", () => copy(n.iocs.map(iocText).join("\n"))));
     c.append(box);
   }
   return c;
@@ -179,7 +179,7 @@ async function load(first) {
     }
   } catch (err) {
     if (first) {
-      $("empty").textContent = "Nie można wczytać news.json (uruchom przez http://localhost, nie file://).";
+      $("empty").textContent = "Cannot load news.json (serve the folder over http://localhost, not file://).";
       $("empty").hidden = false;
     }
   }
@@ -189,7 +189,7 @@ function init() {
   $("q").addEventListener("input", e => { state.q = e.target.value; render(); });
   $("cat").addEventListener("change", e => { state.cat = e.target.value; render(); });
   $("sev").addEventListener("change", e => { state.sev = e.target.value; render(); });
-  const tick = () => ($("clock").textContent = new Date().toLocaleTimeString("pl-PL", {timeZone: "Europe/Warsaw"}));
+  const tick = () => ($("clock").textContent = new Date().toLocaleTimeString("en-GB", {timeZone: "Europe/Warsaw"}));
   tick();
   setInterval(tick, 1000);
   load(true);
