@@ -72,15 +72,15 @@ def build_recommendation(category: str, severity: str, iocs: list[dict], source_
     if category == "Vulnerability":
         target = f" ({cve_list})" if cve_list else ""
         if severity == "Critical":
-            return f"Pilnie zaktualizuj podatne oprogramowanie{target} do najnowszej wersji producenta i sprawdź logi pod kątem śladów wcześniejszej eksploatacji."
-        return f"Zainstaluj poprawki bezpieczeństwa producenta{target} oraz ogranicz ekspozycję paneli zarządzania w sieci."
+            return f"Urgently patch affected software{target} to the latest vendor release and inspect logs for signs of prior exploitation."
+        return f"Apply vendor security patches{target} and restrict exposure of management interfaces."
     if category == "Ransomware":
-        return "Zweryfikuj aktualność kopii zapasowych (offline), załataj wektory dostępu zdalnego (VPN/RDP) i monitoruj ruch boczny w sieci."
+        return "Verify offline backups, patch external access vectors (VPN/RDP), and monitor for lateral movement across the network."
     if category == "Phishing":
-        return "Ostrzeż użytkowników przed kampanią, zablokuj podejrzane domeny/nadawców na bramce pocztowej i wymuś uwierzytelnianie wieloskładnikowe (MFA)."
+        return "Alert users to the campaign, block malicious domains or senders at the email gateway, and enforce multi-factor authentication (MFA)."
     if category == "Data Breach":
-        return "Sprawdź, czy incydent dotyczy używanych usług lub kont; wymuś reset haseł, unieważnij aktywne sesje i monitoruj próby wyłudzeń."
-    return f"Zapoznaj się ze szczegółami komunikatu w źródle ({source_name}) i zweryfikuj, czy problem dotyczy Twojej infrastruktury."
+        return "Check whether impacted services or accounts are in use; force password resets, revoke active sessions, and watch for targeted phishing."
+    return f"Review the advisory details from {source_name} and verify whether the issue affects your environment."
 
 
 def load_existing() -> list:
@@ -125,7 +125,7 @@ def fetch_feed(source_name: str, url: str, status: str) -> list:
                 "title": defang(title),
                 "category": category,
                 "severity": severity,
-                "severityNote": f"{source_name} — {category} ({severity}).",
+                "severityNote": f"{source_name} — classified as {category} ({severity}).",
                 "published": pub_str,
                 "sources": [{"name": source_name, "url": link}] if link else [source_name],
                 "summary": summary,
@@ -151,9 +151,9 @@ def main():
     if new_entries:
         merged = (new_entries + existing)[:60]
         NEWS_FILE.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"[OK] Dodano {len(new_entries)} nowych wpisów.")
+        print(f"[OK] Added {len(new_entries)} new entries.")
     else:
-        print("[OK] Brak nowych wpisów.")
+        print("[OK] No new entries.")
 
 
 if __name__ == "__main__":
