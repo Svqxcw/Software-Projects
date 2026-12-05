@@ -5,7 +5,6 @@ const SEV_ORDER = {Critical: 0, High: 1, Medium: 2, Low: 3};
 const POLL_MS = 30000;
 const state = {items: [], q: "", cat: "", sev: ""};
 
-// Ikony inline SVG. Każda kategoria i krytyczność ma ikonę automatycznie (nieznana kategoria -> Incident).
 const ICONS = {
   "Data Breach": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3M12 15v3"/>',
   "Phishing": '<rect x="3" y="4" width="15" height="10" rx="2"/><path d="M3 6l7.5 5L18 6M20 12v6a3 3 0 1 1-6 0"/>',
@@ -26,13 +25,11 @@ const ICONS = {
   ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
 };
 
-// Defang: hxxp[:]//, [.] w domenach/IP/URL (idempotentne)
 const defang = v => String(v)
   .replace(/https?(?::|\[:\])\/\//gi, m => (/s/i.test(m[4]) ? "hxxps" : "hxxp") + "[:]//")
   .replace(/\[\.\]|\./g, "[.]");
 const iocText = i => (["domain", "ip", "url"].includes(i.type) ? defang(i.value) : String(i.value));
 
-// Tylko https; reszta -> zwykły tekst (bez klikalnego linku)
 const safeUrl = u => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch { return null; } };
 const srcName = s => (typeof s === "string" ? s : s.name || "source");
 
